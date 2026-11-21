@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prince Nwaozuru – Data Engineer</title>
+<meta name="description" content="Prince Nwaozuru, data engineer in the Greater Toronto Area. Batch and streaming pipelines with Python, SQL, PySpark, Databricks, BigQuery and Airflow.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F3F5F4;
+    --ink: #16202A;
+    --slate: #4A5A68;
+    --flow: #2C5F9E;
+    --moss: #5E8A5A;
+    --rule: #D5DBDF;
+    --measure: 68ch;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 1.0625rem/1.6 "IBM Plex Sans", system-ui, sans-serif;
+  }
+  a { color: var(--flow); text-underline-offset: 3px; }
+  a:hover { color: var(--ink); }
+  a:focus-visible, .btn:focus-visible { outline: 3px solid var(--flow); outline-offset: 3px; border-radius: 2px; }
+
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 1.5rem; }
+
+  /* Hero */
+  header.hero { padding: 4.5rem 0 2.5rem; }
+  .name {
+    font-family: "IBM Plex Sans Condensed", "IBM Plex Sans", sans-serif;
+    font-weight: 600;
+    font-size: clamp(3rem, 9vw, 6.25rem);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    margin: 0;
+  }
+  .role {
+    font-family: "IBM Plex Sans Condensed", sans-serif;
+    font-weight: 500;
+    font-size: clamp(1.35rem, 2.6vw, 1.75rem);
+    color: var(--flow);
+    margin: 0.6rem 0 0;
+  }
+  .lede { max-width: var(--measure); color: var(--slate); font-size: 1.15rem; margin: 1.25rem 0 1.75rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .btn {
+    display: inline-block;
+    padding: 0.6rem 1.1rem;
+    border: 1.5px solid var(--ink);
+    border-radius: 4px;
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .btn.primary { background: var(--ink); color: var(--paper); }
+  .btn:hover { background: var(--flow); border-color: var(--flow); color: #fff; }
+
+  /* Career lineage graph: the one memorable element */
+  .lineage { margin: 3rem 0 0; }
+  .lineage svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .lineage .node rect { fill: #fff; stroke: var(--ink); stroke-width: 1.5; }
+  .lineage .node.next rect { fill: none; stroke: var(--flow); stroke-dasharray: 6 5; }
+  .lineage .t1 { font: 600 17px "IBM Plex Sans Condensed", sans-serif; fill: var(--ink); }
+  .lineage .t2 { font: 400 13.5px "IBM Plex Sans", sans-serif; fill: var(--slate); }
+  .lineage .next .t1 { fill: var(--flow); }
+  .lineage .edge { fill: none; stroke: var(--flow); stroke-width: 2; }
+  .lineage .head { fill: var(--flow); }
+  .lineage figcaption { color: var(--slate); font-size: 0.9rem; margin-top: 0.75rem; }
+  @media (prefers-reduced-motion: no-preference) {
+    .lineage .edge { stroke-dasharray: 220; stroke-dashoffset: 220; animation: draw 0.7s ease-out forwards; }
+    .lineage .e2 { animation-delay: 0.6s; }
+    .lineage .e3 { animation-delay: 1.2s; }
+    .lineage .head { opacity: 0; animation: show 0.2s forwards; }
+    .lineage .h1 { animation-delay: 0.6s; } .lineage .h2 { animation-delay: 1.2s; } .lineage .h3 { animation-delay: 1.8s; }
+  }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes show { to { opacity: 1; } }
+  .lineage .mobile { display: none; }
+
+  /* Sections */
+  section { border-top: 1.5px solid var(--ink); padding: 2.5rem 0 1rem; margin-top: 3.5rem; }
+  h2 {
+    font-family: "IBM Plex Sans Condensed", sans-serif;
+    font-weight: 600;
+    font-size: 2rem;
+    margin: 0 0 1.5rem;
+    letter-spacing: -0.01em;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 17rem 1fr;
+    gap: 0.5rem 2.5rem;
+    padding: 1.4rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .row:last-child { border-bottom: 0; }
+  .row h3 { font-family: "IBM Plex Sans Condensed", sans-serif; font-weight: 600; font-size: 1.3rem; line-height: 1.25; margin: 0; }
+  .meta { color: var(--slate); font-size: 0.95rem; margin: 0.3rem 0 0; }
+  .row p { margin: 0 0 0.6rem; max-width: var(--measure); }
+  .row ul { margin: 0 0 0.6rem; padding-left: 1.1rem; max-width: var(--measure); }
+  .row li { margin-bottom: 0.3rem; }
+  .proof { color: var(--moss); font-weight: 500; }
+  .links { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+
+  dl.skills { display: grid; grid-template-columns: 17rem 1fr; gap: 0.75rem 2.5rem; margin: 0; }
+  dl.skills dt { font-weight: 600; }
+  dl.skills dd { margin: 0; color: var(--slate); }
+
+  footer { border-top: 1.5px solid var(--ink); margin-top: 3.5rem; padding: 2.5rem 0 4rem; }
+  footer p { max-width: var(--measure); }
+
+  @media (max-width: 760px) {
+    header.hero { padding-top: 3rem; }
+    .row, dl.skills { grid-template-columns: 1fr; gap: 0.4rem; }
+    dl.skills dd { margin-bottom: 0.6rem; }
+    .lineage .desktop { display: none; }
+    .lineage .mobile { display: block; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1 class="name">Prince Nwaozuru</h1>
+  <p class="role">Data engineer, Greater Toronto Area</p>
+  <p class="lede">I build batch and streaming pipelines with Python, SQL and PySpark on Databricks and BigQuery, and I make sure they can be rerun safely and that the data coming out of them is right. I've also worked on AI data operations, evaluating LLM outputs and building the quality checks around them.</p>
+  <div class="actions">
+    <a class="btn primary" href="Prince_Nwaozuru_Resume.pdf">Download resume</a>
+    <a class="btn" href="https://github.com/prince-nwaozuru">GitHub</a>
+    <a class="btn" href="https://www.linkedin.com/in/prince-nwaozuru">LinkedIn</a>
+    <a class="btn" href="mailto:princenwaozuru4@gmail.com">Email me</a>
+  </div>
+
+  <figure class="lineage" aria-label="Career path: Syssoft 2020 to 2023, Haya AI 2024 to 2026, M.S. at Northeastern University 2026, next a data engineering role.">
+    <svg class="desktop" viewBox="0 0 1000 120" role="img" aria-hidden="true">
+      <g class="node"><rect x="1" y="20" width="225" height="80" rx="4"/>
+        <text class="t1" x="18" y="52">Syssoft</text><text class="t2" x="18" y="76">2020–2023, software to data</text></g>
+      <path class="edge e1" d="M226 60 H 255"/><path class="head h1" d="M255 53 L268 60 L255 67 Z"/>
+      <g class="node"><rect x="269" y="20" width="225" height="80" rx="4"/>
+        <text class="t1" x="286" y="52">Haya AI</text><text class="t2" x="286" y="76">2024–2026, data engineer</text></g>
+      <path class="edge e2" d="M494 60 H 523"/><path class="head h2" d="M523 53 L536 60 L523 67 Z"/>
+      <g class="node"><rect x="537" y="20" width="235" height="80" rx="4"/>
+        <text class="t1" x="554" y="52">Northeastern</text><text class="t2" x="554" y="76">M.S. Information Systems, 2026</text></g>
+      <path class="edge e3" d="M772 60 H 801"/><path class="head h3" d="M801 53 L814 60 L801 67 Z"/>
+      <g class="node next"><rect x="815" y="20" width="184" height="80" rx="4"/>
+        <text class="t1" x="832" y="52">Your team</text><text class="t2" x="832" y="76">open to roles now</text></g>
+    </svg>
+    <svg class="mobile" viewBox="0 0 320 400" role="img" aria-hidden="true">
+      <g class="node"><rect x="1" y="1" width="318" height="70" rx="4"/>
+        <text class="t1" x="18" y="32">Syssoft</text><text class="t2" x="18" y="54">2020–2023, software to data</text></g>
+      <path class="edge e1" d="M160 71 V 99"/><path class="head h1" d="M153 99 L160 111 L167 99 Z"/>
+      <g class="node"><rect x="1" y="111" width="318" height="70" rx="4"/>
+        <text class="t1" x="18" y="142">Haya AI</text><text class="t2" x="18" y="164">2024–2026, data engineer</text></g>
+      <path class="edge e2" d="M160 181 V 209"/><path class="head h2" d="M153 209 L160 221 L167 209 Z"/>
+      <g class="node"><rect x="1" y="221" width="318" height="70" rx="4"/>
+        <text class="t1" x="18" y="252">Northeastern</text><text class="t2" x="18" y="274">M.S. Information Systems, 2026</text></g>
+      <path class="edge e3" d="M160 291 V 319"/><path class="head h3" d="M153 319 L160 331 L167 319 Z"/>
+      <g class="node next"><rect x="1" y="331" width="318" height="68" rx="4"/>
+        <text class="t1" x="18" y="361">Your team</text><text class="t2" x="18" y="383">open to roles now</text></g>
+    </svg>
+    <figcaption>Open to data engineering, analytics engineering, data analyst and software roles in the GTA or remote.</figcaption>
+  </figure>
+</header>
+
+<main>
+<section id="projects" aria-labelledby="projects-h">
+  <h2 id="projects-h">Projects</h2>
+
+  <article class="row">
+    <div>
+      <h3>Churn feature mart on GCP</h3>
+      <p class="meta">BigQuery, Cloud Composer, dbt</p>
+    </div>
+    <div>
+      <p>A customer-month feature table for churn modelling, built from billing, usage, contracts, support and profile data.</p>
+      <ul>
+        <li>Every run takes a logical date, rebuilds the affected months in staging, checks the grain, then swaps them in with one transaction. <span class="proof">Reruns give the same result, with no duplicates.</span></li>
+        <li>Point-in-time joins on SCD Type 2 versions, so no month can see data from its future.</li>
+      </ul>
+      <div class="links"><a href="https://github.com/prince-nwaozuru/gcp-churn-feature-mart">View the code</a></div>
+    </div>
+  </article>
+
+  <article class="row">
+    <div>
+      <h3>Data engineering bootcamp solutions</h3>
+      <p class="meta">PostgreSQL, PySpark, Flink, Kafka</p>
+    </div>
+    <div>
+      <p>Solutions to the DataExpert.io bootcamp homework: dimensional and fact modelling, Spark, streaming and analytical SQL.</p>
+      <ul>
+        <li>Type 2 SCD backfill and incremental loads. <span class="proof">The incremental result matches a full backfill exactly, across 119K rows.</span></li>
+        <li>Cumulative fact tables, bitmask activity metrics, Spark bucket joins with unit tests, and Flink session windows.</li>
+      </ul>
+      <div class="links"><a href="https://github.com/prince-nwaozuru/Data-Engineering-Handbook-Practices">View the code</a></div>
+    </div>
+  </article>
+
+  <article class="row">
+    <div>
+      <h3>DriveEasy vehicle rental system</h3>
+      <p class="meta">React, Node.js and Express, Oracle</p>
+    </div>
+    <div>
+      <p>A full-stack rental app: a REST API for vehicles, reservations and accounts, with JWT sign-in, password hashing and file uploads, and a React frontend.</p>
+      <div class="links"><a href="https://github.com/prince-nwaozuru/VRMS">View the code</a></div>
+    </div>
+  </article>
+
+  <article class="row">
+    <div>
+      <h3>Credit card fraud detection</h3>
+      <p class="meta">Python, scikit-learn, pandas</p>
+    </div>
+    <div>
+      <p>Fraud classification on 284,807 transactions where only 0.17% are fraud, using under-sampling and logistic regression, evaluated with ROC-AUC.</p>
+      <div class="links"><a href="https://github.com/prince-nwaozuru/Credit-Card-Fraud-Detection">View the code</a></div>
+    </div>
+  </article>
+</section>
+
+<section id="experience" aria-labelledby="experience-h">
+  <h2 id="experience-h">Experience</h2>
+
+  <article class="row">
+    <div>
+      <h3>Data Engineer, Haya AI</h3>
+      <p class="meta">Remote, May 2024 to Jan 2026</p>
+    </div>
+    <div>
+      <ul>
+        <li>Built batch and streaming pipelines on Databricks with a medallion architecture, Auto Loader and Structured Streaming.</li>
+        <li>Orchestrated workflows with Airflow and Databricks Jobs, and built dbt models for analytics-ready tables.</li>
+        <li>Worked on AI data operations: evaluation datasets and quality checks for LLM outputs, and LLM API workflows with structured outputs.</li>
+        <li>Deployed pipelines through Git-based CI/CD with automated tests, Terraform and Databricks Asset Bundles.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="row">
+    <div>
+      <h3>Software Engineer, later Data Engineer, Syssoft</h3>
+      <p class="meta">Lagos, Nigeria, Jan 2020 to Jun 2023</p>
+    </div>
+    <div>
+      <ul>
+        <li>Built database-driven financial reporting apps in PHP, JavaScript and MySQL, with REST APIs.</li>
+        <li>Optimized SQL queries and app components, cutting page-load times by about 40%.</li>
+        <li>Wrote SQL to extract, transform and validate data, and kept scheduled pipelines running.</li>
+      </ul>
+    </div>
+  </article>
+</section>
+
+<section id="skills" aria-labelledby="skills-h">
+  <h2 id="skills-h">Skills</h2>
+  <dl class="skills">
+    <dt>Languages</dt><dd>Python, SQL, PySpark, Spark SQL, Java, JavaScript</dd>
+    <dt>Pipelines</dt><dd>ETL/ELT, medallion architecture, batch and streaming, Airflow, dbt, Kafka, Flink</dd>
+    <dt>Platforms and warehouses</dt><dd>Databricks, Delta Lake, BigQuery, Snowflake, PostgreSQL, MySQL</dd>
+    <dt>AI and ML</dt><dd>LLM APIs, structured outputs, LLM evaluation and QA, MLflow, scikit-learn</dd>
+    <dt>Cloud and DevOps</dt><dd>GCP, AWS, Azure, Git, CI/CD, Terraform, Docker, Linux</dd>
+    <dt>Governance</dt><dd>Unity Catalog access control, PII masking, lineage, data quality checks</dd>
+  </dl>
+</section>
+</main>
+
+<footer>
+  <h2>Get in touch</h2>
+  <p>I'm looking for data engineering roles in the Greater Toronto Area or remote. The quickest way to reach me is email: <a href="mailto:princenwaozuru4@gmail.com">princenwaozuru4@gmail.com</a>.</p>
+  <p class="meta">M.S. Information Systems, Northeastern University. Postgraduate Certificate in Cloud Computing, George Brown College. B.Sc. Computer Science, Babcock University.</p>
+</footer>
+
+</div>
+</body>
+</html>
