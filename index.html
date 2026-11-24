@@ -34,6 +34,9 @@
 
   /* Hero */
   header.hero { padding: 4.5rem 0 2.5rem; }
+  .intro { display: flex; align-items: center; gap: 1.75rem; }
+  .headshot { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 3px solid #fff; box-shadow: 0 0 0 1.5px var(--rule); }
+  @media (max-width: 600px) { .intro { flex-direction: column; align-items: flex-start; gap: 1.25rem; } .headshot { width: 120px; height: 120px; } }
   .name {
     font-family: "IBM Plex Sans Condensed", "IBM Plex Sans", sans-serif;
     font-weight: 600;
@@ -130,8 +133,13 @@
 <div class="wrap">
 
 <header class="hero">
-  <h1 class="name">Prince Nwaozuru</h1>
-  <p class="role">Data and software engineer, Greater Toronto Area</p>
+  <div class="intro">
+    <img class="headshot" src="prince.jpg" width="160" height="160" alt="Portrait of Prince Nwaozuru">
+    <div>
+      <h1 class="name">Prince Nwaozuru</h1>
+      <p class="role">Data and software engineer, Greater Toronto Area</p>
+    </div>
+  </div>
   <p class="lede">I build batch and streaming pipelines with Python, SQL and PySpark on Databricks and BigQuery, and I make sure they can be rerun safely and that the data coming out of them is right. I also build web apps and REST APIs, train and compare machine learning models, and evaluate LLM outputs for AI companies. Across all of it I care about quality: tests, static analysis and data that's been checked.</p>
   <div class="actions">
     <a class="btn primary" href="Prince_Nwaozuru_Resume.pdf">Download resume</a>
